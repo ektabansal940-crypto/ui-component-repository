@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Input 5</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 20px;
+            background: #ffffff;
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .input5-container {
+            position: relative;
+            margin: 20px;
+            width: 250px;
+        }
+
+        .input5-field {
+            display: block;
+            width: 100%;
+            padding: 10px;
+            font-size: 16px;
+            border: none;
+            border-bottom: 2px solid #ccc;
+            outline: none;
+            background-color: transparent;
+        }
+
+        .input5-label {
+            position: absolute;
+            top: 0;
+            left: 0;
+            font-size: 16px;
+            color: transparent;
+            pointer-events: none;
+            transition: all 0.3s ease;
+        }
+
+        .input5-highlight {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            height: 2px;
+            width: 0;
+            background-color: #007bff;
+            transition: all 0.3s ease;
+        }
+
+        .input5-field:focus + .input5-label {
+            top: -20px;
+            font-size: 12px;
+            color: #007bff;
+        }
+
+        .input5-field:focus + .input5-label + .input5-highlight {
+            width: 100%;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="input5-container">
+
+        <input
+            placeholder="Enter text"
+            class="input5-field"
+            type="text"
+        >
+
+        <label class="input5-label">
+            Enter text
+        </label>
+
+        <span class="input5-highlight"></span>
+
+    </div>
+
+</body>
+</html>

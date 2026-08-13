@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UI Component Repository</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+    <h1>UI Component Repository</h1>
+    <p>Stage 2 - find, search and add reusable UI components</p>
+</header>
+
+<!-- ================= STAGE 2 TOOLS ================= -->
+
+<div class="stage2-tools">
+
+    <input
+        type="text"
+        id="searchInput"
+        placeholder="Search components by name or category..."
+    >
+
+    <button id="clearSearch" type="button">×</button>
+
+    <button id="addComponentBtn" type="button">
+        + Add Component
+    </button>
+
+</div>
+
+
+<!-- ================= ADD COMPONENT FORM ================= -->
+
+<!-- ================= ADD COMPONENT POPUP ================= -->
+
+<!-- ================= ADD COMPONENT POPUP ================= -->
+
+<div id="addComponentForm" class="modal-overlay">
+
+    <div class="add-component-form">
+
+        <button type="button" id="closeComponent" class="close-btn">
+            ×
+        </button>
+
+        <h2>Add Component</h2>
+
+        <p class="form-description">
+            Add a new reusable UI component to the repository.
+        </p>
+
+        <!-- FIELD 1 -->
+        <label for="componentName">Component Name</label>
+
+        <input
+            type="text"
+            id="componentName"
+            placeholder="Component Name"
+        >
+
+        <!-- FIELD 2 -->
+        <label for="componentCategory">Category</label>
+
+        <select id="componentCategory">
+
+            <option value="">Select Category</option>
+            <option value="buttons">Buttons</option>
+            <option value="cards">Cards</option>
+            <option value="inputs">Inputs</option>
+            <option value="loaders">Loaders</option>
+            <option value="checkboxes">Checkboxes</option>
+
+        </select>
+
+        <!-- FIELD 3 -->
+        <label for="componentLink">Component Link</label>
+
+        <input
+            type="url"
+            id="componentLink"
+            placeholder="https://..."
+        >
+
+        <div class="form-buttons">
+
+            <button type="button" id="saveComponent">
+                Add Component
+            </button>
+
+            <button type="button" id="cancelComponent">
+                Cancel
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ================= FILTERS ================= -->
+
+<div class="filters">
+
+    <button class="active" data-group="all">All</button>
+    <button data-group="buttons">Buttons</button>
+    <button data-group="cards">Cards</button>
+    <button data-group="inputs">Inputs</button>
+    <button data-group="loaders">Loaders</button>
+    <button data-group="checkboxes">Checkboxes</button>
+
+</div>
+
+
+<div class="container">
+
+
+    <!-- ================= BUTTONS ================= -->
+
+    <div class="section-title" data-group="buttons">
+        Buttons
+    </div>
+
+    <div class="grid" data-group="buttons">
+
+        <div class="card">
+            <div class="preview">
+                <iframe
+                    src="./components/button1.html"
+                    title="Button 1 Preview"
+                    scrolling="no">
+                </iframe>
+            </div>
+
+            <div class="info">
+                <h3>Proud Penguin</h3>
+
+                <div class="info-footer">
+
+                    <span class="badge">BUTTONS</span>
+
+                    <a
+                        href="https://uiverse.io/MikeeMikee/proud-penguin-50"
+                        target="_blank">
+                        View Component ↗
+                    </a>
+
+                </div>
+            </div>
+        </div>
+
+
+        <div class="card">
+            <div class="preview">
+                <iframe
+                    src="./components/button2.html"
+                    title="Button 2 Preview"
+                    scrolling="no">
+                </iframe>
+            </div>
+
+            <div class="info">
+                <h3>Wet Mayfly</h3>
+
+                <div class="info-footer">
+
+                    <span class="badge">BUTTONS</span>
+
+                    <a
+                        href="https://uiverse.io/Cobp/wet-mayfly-67"
+                        target="_blank">
+                        View Component ↗
+                    </a>
+
+                </div>
+            </div>
+        </div>
+
+
+        <div class="card">
+            <div class="preview">
+                <iframe
+                    src="./components/button3.html"
+                    title="Button 3 Preview"
+                    scrolling="no">
+                </iframe>
+            </div>
+
+            <div class="info">
+                <h3>Short Fish</h3>
+
+                <div class="info-footer">
+
+                    <span class="badge">BUTTONS</span>
+
+                    <a
+                        href="https://uiverse.io/SteveBloX/short-fish-35"
+                        target="_blank">
+                        View Component ↗
+                    </a>
+
+                </div>
+            </div>
+        </div>
+
+
+        <div class="card">
+            <div class="preview">
+                <iframe
+                    src="./components/button4.html"
+                    title="Button 4 Preview"
+                    scrolling="no">
+                </iframe>
+            </div>
+
+            <div class="info">
+                <h3>Mighty Chipmunk</h3>
+
+                <div class="info-footer">
+
+                    <span class="badge">BUTTONS</span>
+
+                    <a
+                        href="https://uiverse.io/Web-Potato/mighty-chipmunk-64"
+                        target="_blank">
+                        View Component ↗
+                    </a>
+
+                </div>
+            </div>
+        </div>
+
+
+        <div class="card">
+            <div class="preview">
+                <iframe
+                    src="./components/button5.html"
+                    title="Button 5 Preview"
+                    scrolling="no">
+                </iframe>
+            </div>
+
+            <div class="info">
+                <h3>Light Snail</h3>
+
+                <div class="info-footer">
+
+                    <span class="badge">BUTTONS</span>
+
+                    <a
+                        href="https://uiverse.io/dexter-st/light-snail-6"
+                        target="_blank">
+                        View Component ↗
+                    </a>
+
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+
+    <!-- ================= CARDS ================= -->
+
+    <div class="section-title" data-group="cards">
+        Cards
+    </div>
+
+    <div class="grid" data-group="cards">
+
+        <div class="card">
+            <div class="preview scaled">
+                <iframe
+                    src="./components/card1.html"
+                    title="Card 1 Preview"
+                    scrolling="no">
+                </iframe>
+            </div>
+
+            <div class="info">
+                <h3>Good Wasp</h3>
+
+                <div class="info-footer">
+
+                    <span class="badge">CARDS</span>
+
+                    <a
+                        href="https://uiverse.io/anniekoop/good-wasp-72"
+                        target="_blank">
+                        View Component ↗
+                    </a>
+
+                </div>
+            </div>
+        </div>
+
+
+        <div class="card">
+            <div class="preview scaled">
+                <iframe
+                    src="./components/card2.html"
+                    title="Card 2 Preview"
+                    scrolling="no">
+                </iframe>
+            </div>
+
+            <div class="info">
+                <h3>New Lionfish</h3>
+
+                <div class="info-footer">
+
+                    <span class="badge">CARDS</span>
+
+                    <a
+                        href="https://uiverse.io/adamgiebl/new-lionfish-4"
+                        target="_blank">
+                        View Component ↗
+                    </a>
+
+                </div>
+            </div>
+        </div>
+
+
+        <div class="card">
+            <div class="preview scaled">
+                <iframe
+                    src="./components/card3.html"
+                    title="Card 3 Preview"
+                    scrolling="no">
+                </iframe>
+            </div>
+
+            <div class="info">
+                <h3>Slimy Rattlesnake</h3>
+
+                <div class="info-footer">
+
+                    <span class="badge">CARDS</span>
+
+                    <a
+                        href="https://uiverse.io/PriyanshuGupta28/slimy-rattlesnake-42"
+                        target="_blank">
+                        View Component ↗
+                    </a>
+
+                </div>
+            </div>
+        </div>
+
+
+        <div class="card">
+            <div class="preview scaled">
+                <iframe
+                    src="./components/card4.html"
+                    title="Card 4 Preview"
+                    scrolling="no">
+                </iframe>
+            </div>
+
+            <div class="info">
+                <h3>Orange Mule</h3>
+
+                <div class="info-footer">
+
+                    <span class="badge">CARDS</span>
+
+                    <a
+                        href="https://uiverse.io/chandrasek_6406/orange-mule-85"
+                        target="_blank">
+                        View Component ↗
+                    </a>
+
+                </div>
+            </div>
+        </div>
+
+
+        <div class="card">
+            <div class="preview scaled">
+                <iframe
+                    src="./components/card5.html"
+                    title="Card 5 Preview"
+                    scrolling="no">
+                </iframe>
+            </div>
+
+            <div class="info">
+                <h3>Proud Mule</h3>
+
+                <div class="info-footer">
+
+                    <span class="badge">CARDS</span>
+
+                    <a
+                        href="https://uiverse.io/gharsh11032000/proud-mule-57"
+                        target="_blank">
+                        View Component ↗
+                    </a>
+
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+
+    <!-- ================= INPUTS ================= -->
+
+    <div class="section-title" data-group="inputs">
+        Inputs
+    </div>
+
+    <div class="grid" data-group="inputs">
+
+        <div class="card">
+            <div class="preview">
+                <iframe
+                    src="./components/input1.html"
+                    title="Input 1 Preview"
+                    scrolling="no">
+                </iframe>
+            </div>
+
+            <div class="info">
+                <h3>Clever Panda</h3>
+
+                <div class="info-footer">
+
+                    <span class="badge">INPUTS</span>
+
+                    <a
+                        href="https://uiverse.io/risabbir/clever-panda-6"
+                        target="_blank">
+                        View Component ↗
+                    </a>
+
+                </div>
+            </div>
+        </div>
+
+
+        <div class="card">
+            <div class="preview">
+                <iframe
+                    src="./components/input2.html"
+                    title="Input 2 Preview"
+                    scrolling="no">
+                </iframe>
+            </div>
+
+            <div class="info">
+                <h3>Warm Goose</h3>
+
+                <div class="info-footer">
+
+                    <span class="badge">INPUTS</span>
+
+                    <a
+                        href="https://uiverse.io/risabbir/warm-goose-23"
+                        target="_blank">
+                        View Component ↗
+                    </a>
+
+                </div>
+            </div>
+        </div>
+
+
+        <div class="card">
+            <div class="preview">
+                <iframe
+                    src="./components/input3.html"
+                    title="Input 3 Preview"
+                    scrolling="no">
+                </iframe>
+            </div>
+
+            <div class="info">
+                <h3>Brown Duck</h3>
+
+                <div class="info-footer">
+
+                    <span class="badge">INPUTS</span>
+
+                    <a
+                        href="https://uiverse.io/Amankrah/brown-duck-80"
+                        target="_blank">
+                        View Component ↗
+                    </a>
+
+                </div>
+            </div>
+        </div>
+
+
+        <div class="card">
+            <div class="preview">
+                <iframe
+                    src="./components/input4.html"
+                    title="Input 4 Preview"
+                    scrolling="no">
+                </iframe>
+            </div>
+
+            <div class="info">
+                <h3>Silent Bulldog</h3>
+
+                <div class="info-footer">
+
+                    <span class="badge">INPUTS</span>
+
+                    <a
+                        href="https://uiverse.io/Pankaj-Meharchandani/silent-bulldog-29"
+                        target="_blank">
+                        View Component ↗
+                    </a>
+
+                </div>
+            </div>
+        </div>
+
+
+        <div class="card">
+            <div class="preview">
+                <iframe
+                    src="./components/input5.html"
+                    title="Input 5 Preview"
+                    scrolling="no">
+                </iframe>
+            </div>
+
+            <div class="info">
+                <h3>Ancient Sloth</h3>
+
+                <div class="info-footer">
+
+                    <span class="badge">INPUTS</span>
+
+                    <a
+                        href="https://uiverse.io/Satwinder04/ancient-sloth-30"
+                        target="_blank">
+                        View Component ↗
+                    </a>
+
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+
+    <!-- ================= LOADERS ================= -->
+
+    <div class="section-title" data-group="loaders">
+        Loaders
+    </div>
+
+    <div class="grid" data-group="loaders">
+
+        <div class="card">
+            <div class="preview">
+                <iframe
+                    src="./components/loader1.html"
+                    title="Loader 1 Preview"
+                    scrolling="no">
+                </iframe>
+            </div>
+
+            <div class="info">
+                <h3>Lazy Goat</h3>
+
+                <div class="info-footer">
+
+                    <span class="badge">LOADERS</span>
+
+                    <a
+                        href="https://uiverse.io/CheneyLin/lazy-goat-96"
+                        target="_blank">
+                        View Component ↗
+                    </a>
+
+                </div>
+            </div>
+        </div>
+
+
+        <div class="card">
+            <div class="preview">
+                <iframe
+                    src="./components/loader2.html"
+                    title="Loader 2 Preview"
+                    scrolling="no">
+                </iframe>
+            </div>
+
+            <div class="info">
+                <h3>Honest Impala</h3>
+
+                <div class="info-footer">
+
+                    <span class="badge">LOADERS</span>
+
+                    <a
+                        href="https://uiverse.io/chase2k25/honest-impala-27"
+                        target="_blank">
+                        View Component ↗
+                    </a>
+
+                </div>
+            </div>
+        </div>
+
+
+        <div class="card">
+            <div class="preview">
+                <iframe
+                    src="./components/loader3.html"
+                    title="Loader 3 Preview"
+                    scrolling="no">
+                </iframe>
+            </div>
+
+            <div class="info">
+                <h3>Clever Goose</h3>
+
+                <div class="info-footer">
+
+                    <span class="badge">LOADERS</span>
+
+                    <a
+                        href="https://uiverse.io/Shoh2008/clever-goose-73"
+                        target="_blank">
+                        View Component ↗
+                    </a>
+
+                </div>
+            </div>
+        </div>
+
+
+        <div class="card">
+            <div class="preview">
+                <iframe
+                    src="./components/loader4.html"
+                    title="Loader 4 Preview"
+                    scrolling="no">
+                </iframe>
+            </div>
+
+            <div class="info">
+                <h3>Quick Rattlesnake</h3>
+
+                <div class="info-footer">
+
+                    <span class="badge">LOADERS</span>
+
+                    <a
+                        href="https://uiverse.io/JkHuger/quick-rattlesnake-57"
+                        target="_blank">
+                        View Component ↗
+                    </a>
+
+                </div>
+            </div>
+        </div>
+
+
+        <div class="card">
+            <div class="preview">
+                <iframe
+                    src="./components/loader5.html"
+                    title="Loader 5 Preview"
+                    scrolling="no">
+                </iframe>
+            </div>
+
+            <div class="info">
+                <h3>Massive Badger</h3>
+
+                <div class="info-footer">
+
+                    <span class="badge">LOADERS</span>
+
+                    <a
+                        href="https://uiverse.io/Donewenfu/massive-badger-47"
+                        target="_blank">
+                        View Component ↗
+                    </a>
+
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+
+    <!-- ================= CHECKBOXES ================= -->
+
+    <div class="section-title" data-group="checkboxes">
+        Checkboxes
+    </div>
+
+    <div class="grid" data-group="checkboxes">
+
+        <div class="card">
+            <div class="preview">
+                <iframe
+                    src="./components/checkbox1.html"
+                    title="Checkbox 1 Preview"
+                    scrolling="no">
+                </iframe>
+            </div>
+
+            <div class="info">
+                <h3>Tiny Moose</h3>
+
+                <div class="info-footer">
+
+                    <span class="badge">CHECKBOXES</span>
+
+                    <a
+                        href="https://uiverse.io/ahmed_8975/tiny-moose-42"
+                        target="_blank">
+                        View Component ↗
+                    </a>
+
+                </div>
+            </div>
+        </div>
+
+
+        <div class="card">
+            <div class="preview">
+                <iframe
+                    src="./components/checkbox2.html"
+                    title="Checkbox 2 Preview"
+                    scrolling="no">
+                </iframe>
+            </div>
+
+            <div class="info">
+                <h3>Smooth Bird</h3>
+
+                <div class="info-footer">
+
+                    <span class="badge">CHECKBOXES</span>
+
+                    <a
+                        href="https://uiverse.io/byllzz/smooth-bird-47"
+                        target="_blank">
+                        View Component ↗
+                    </a>
+
+                </div>
+            </div>
+        </div>
+
+
+        <div class="card">
+            <div class="preview">
+                <iframe
+                    src="./components/checkbox3.html"
+                    title="Checkbox 3 Preview"
+                    scrolling="no">
+                </iframe>
+            </div>
+
+            <div class="info">
+                <h3>Splendid Ape</h3>
+
+                <div class="info-footer">
+
+                    <span class="badge">CHECKBOXES</span>
+
+                    <a
+                        href="https://uiverse.io/XuperMavic/splendid-ape-52"
+                        target="_blank">
+                        View Component ↗
+                    </a>
+
+                </div>
+            </div>
+        </div>
+
+
+        <div class="card">
+            <div class="preview">
+                <iframe
+                    src="./components/checkbox4.html"
+                    title="Checkbox 4 Preview"
+                    scrolling="no">
+                </iframe>
+            </div>
+
+            <div class="info">
+                <h3>Hot Rattlesnake</h3>
+
+                <div class="info-footer">
+
+                    <span class="badge">CHECKBOXES</span>
+
+                    <a
+                        href="https://uiverse.io/SalladShooter/hot-rattlesnake-30"
+                        target="_blank">
+                        View Component ↗
+                    </a>
+
+                </div>
+            </div>
+        </div>
+
+
+        <div class="card">
+            <div class="preview">
+                <iframe
+                    src="./components/checkbox5.html"
+                    title="Checkbox 5 Preview"
+                    scrolling="no">
+                </iframe>
+            </div>
+
+            <div class="info">
+                <h3>Slippery Bear</h3>
+
+                <div class="info-footer">
+
+                    <span class="badge">CHECKBOXES</span>
+
+                    <a
+                        href="https://uiverse.io/mrhyddenn/slippery-bear-64"
+                        target="_blank">
+                        View Component ↗
+                    </a>
+
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- ================= FILTER SCRIPT ================= -->
+
+<script>
+
+function filterCards(group, btn) {
+
+    var buttons = document.querySelectorAll(".filters button");
+
+    for (var i = 0; i < buttons.length; i++) {
+        buttons[i].classList.remove("active");
+    }
+
+    btn.classList.add("active");
+
+    var titles = document.querySelectorAll(".section-title");
+    var grids = document.querySelectorAll(".grid");
+
+    if (group === "all") {
+
+        for (var i = 0; i < titles.length; i++) {
+            titles[i].style.display = "block";
+            grids[i].style.display = "grid";
+        }
+
+        return;
+    }
+
+    for (var i = 0; i < titles.length; i++) {
+
+        if (titles[i].getAttribute("data-group") === group) {
+
+            titles[i].style.display = "block";
+            grids[i].style.display = "grid";
+
+        } else {
+
+            titles[i].style.display = "none";
+            grids[i].style.display = "none";
+
+        }
+    }
+}
+
+
+var filterButtons = document.querySelectorAll(".filters button");
+
+for (var i = 0; i < filterButtons.length; i++) {
+
+    filterButtons[i].addEventListener("click", function () {
+
+        var group = this.getAttribute("data-group");
+
+        filterCards(group, this);
+
+    });
+
+}
+
+
+/* ================= CENTER IFRAME CONTENT ================= */
+
+window.addEventListener("DOMContentLoaded", function() {
+
+    var iframes = document.querySelectorAll("iframe");
+
+    iframes.forEach(function(iframe) {
+
+        iframe.addEventListener("load", function() {
+
+            try {
+
+                var doc =
+                    iframe.contentDocument ||
+                    iframe.contentWindow.document;
+
+                var style = doc.createElement("style");
+
+                style.textContent = `
+                    html, body {
+                        margin: 0 !important;
+                        padding: 0 !important;
+                        width: 100% !important;
+                        height: 100% !important;
+                        overflow: hidden !important;
+                        display: flex !important;
+                        align-items: center !important;
+                        justify-content: center !important;
+                    }
+
+                    * {
+                        box-sizing: border-box !important;
+                    }
+                `;
+
+                doc.head.appendChild(style);
+
+            } catch (e) {}
+
+        });
+
+    });
+
+});
+
+</script>
+
+
+<script src="script.js"></script>
+
+</body>
+</html>

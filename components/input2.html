@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Input 2</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 10px;
+            background: #ffffff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            font-family: Arial, sans-serif;
+        }
+
+        .form-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            padding: 20px;
+        }
+
+        .newsletter-form-wrapper {
+            position: relative;
+            width: 100%;
+            max-width: 500px;
+        }
+
+        .newsletter-form {
+            width: 100%;
+        }
+
+        .input-group {
+            display: flex;
+            gap: 12px;
+            width: 100%;
+            align-items: center;
+        }
+
+        .nebula-input {
+            position: relative;
+            flex: 1;
+            min-width: 120px;
+        }
+
+        .nebula-input .input {
+            width: 100%;
+            padding: 12px 12px 12px 40px;
+            border: 2px solid #2a2a3a;
+            background: #00000f;
+            color: white;
+            font-size: 16px;
+            outline: none;
+            border-radius: 8px;
+            transition: all 0.4s ease-out;
+        }
+
+        .nebula-input .user-label {
+            position: absolute;
+            left: 12px;
+            top: 12px;
+            pointer-events: none;
+            color: #6a6a8a;
+            transition: all 0.4s ease-out;
+            background: #00000f;
+            padding: 0 5px;
+            z-index: 1;
+        }
+
+        .nebula-input .input:focus {
+            border-color: #b56aff;
+            box-shadow:
+                0 5px 8px rgba(181, 106, 255, 0.3),
+                0 10px 20px rgba(181, 106, 255, 0.2),
+                0 15px 40px rgba(181, 106, 255, 0.15);
+        }
+
+        .nebula-input .input:focus ~ .user-label,
+        .nebula-input .input:valid ~ .user-label {
+            transform: translateY(-25px);
+            font-size: 12px;
+            color: #d18cff;
+            left: 7px;
+        }
+
+        .email-icon {
+            position: absolute;
+            top: 50%;
+            left: 12px;
+            transform: translateY(-50%);
+            width: 20px;
+            height: 20px;
+            fill: #6a6a8a;
+            transition: fill 0.4s ease-out;
+        }
+
+        .nebula-input .input:focus ~ .email-icon {
+            fill: #d18cff;
+        }
+
+        .nebula-particle {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            pointer-events: none;
+            opacity: 0;
+            top: 50%;
+            left: 7px;
+            filter: blur(0.8px);
+            mix-blend-mode: screen;
+        }
+
+        .nebula-input .input:focus ~ .nebula-particle {
+            animation: nebula-float 2s forwards ease-out;
+        }
+
+        @keyframes nebula-float {
+            0% {
+                transform: translate(0, -50%) scale(0.8);
+                opacity: 0;
+                background: #c774ff;
+            }
+
+            20% {
+                opacity: 0.8;
+            }
+
+            100% {
+                transform: translate(
+                    calc(var(--x) * 140px),
+                    calc(var(--y) * 35px)
+                ) scale(1.1);
+                opacity: 0;
+                background: #6df2ff;
+            }
+        }
+
+        .subscribe-button {
+            flex-shrink: 0;
+            padding: 12px 16px;
+            font-size: 16px;
+            font-weight: bold;
+            color: #d18cff;
+            background: #00000f;
+            border: 2px solid #b56aff;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.4s ease-out;
+        }
+
+        .subscribe-button:hover {
+            background: #b56aff;
+            color: white;
+        }
+
+        .success-message {
+            display: none;
+        }
+
+        @media (max-width: 480px) {
+            .input-group {
+                flex-direction: column;
+            }
+
+            .nebula-input {
+                width: 100%;
+            }
+
+            .subscribe-button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="form-container">
+
+        <div class="newsletter-form-wrapper">
+
+            <form class="newsletter-form">
+
+                <div class="input-group">
+
+                    <div class="nebula-input">
+
+                        <input
+                            required
+                            type="email"
+                            name="email"
+                            autocomplete="off"
+                            class="input"
+                        />
+
+                        <label class="user-label">
+                            Email Address
+                        </label>
+
+                        <svg
+                            class="email-icon"
+                            xmlns="http://www.w3.org/2000/svg"
+                            viewBox="0 0 24 24"
+                        >
+                            <path
+                                d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"
+                            ></path>
+                        </svg>
+
+                        <div class="nebula-particle"
+                            style="--x:0.2; --y:-0.4;"></div>
+
+                        <div class="nebula-particle"
+                            style="--x:0.5; --y:-0.2;"></div>
+
+                        <div class="nebula-particle"
+                            style="--x:0.3; --y:0.3;"></div>
+
+                        <div class="nebula-particle"
+                            style="--x:0.7; --y:0.1;"></div>
+
+                        <div class="nebula-particle"
+                            style="--x:0.1; --y:-0.7;"></div>
+
+                        <div class="nebula-particle"
+                            style="--x:0.6; --y:0.4;"></div>
+
+                    </div>
+
+                    <button class="subscribe-button" type="submit">
+                        Subscribe
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

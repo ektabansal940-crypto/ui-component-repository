@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Card 4</title>
+
+    <style>
+        /* From Uiverse.io by chandrasek_6406 */
+
+        .body {
+            --neon-cyan: #00f7ff;
+            --neon-magenta: #ff00ea;
+            --acid-green: #00ff41;
+            --void-black: #08080c;
+            --gold: #ffcc00;
+            --border-angle: 0deg;
+
+            margin: 0;
+            background: #010103;
+            height: 100%;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: Verdana, Geneva, Tahoma, sans-serif;
+            overflow: hidden;
+        }
+
+        .body::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-color: #010103;
+            background-image: radial-gradient(
+                circle at center,
+                #0a0a1a 0%,
+                #010103 100%
+            );
+            z-index: -1;
+        }
+
+        .card-stage {
+            position: relative;
+            width: 380px;
+            height: 540px;
+        }
+
+        .card-border {
+            position: absolute;
+            inset: -2px;
+            background: conic-gradient(
+                from var(--border-angle),
+                var(--neon-cyan),
+                var(--neon-magenta),
+                var(--acid-green),
+                var(--neon-cyan)
+            );
+            border-radius: 24px;
+            z-index: -1;
+            animation: border-spin 8s linear infinite;
+            opacity: 0.2;
+            transition: all 0.5s ease;
+        }
+
+        .card-stage:hover .card-border {
+            animation-duration: 2.5s;
+            opacity: 1;
+            inset: -3px;
+            filter: drop-shadow(0 0 5px var(--neon-cyan));
+        }
+
+        @keyframes border-spin {
+            to {
+                --border-angle: 360deg;
+            }
+        }
+
+        @property --border-angle {
+            syntax: "<angle>";
+            initial-value: 0deg;
+            inherits: false;
+        }
+
+        .card {
+            position: absolute;
+            inset: 0;
+            background: var(--void-black);
+            border-radius: 20px;
+            border: 1px solid rgba(0, 247, 255, 0.1);
+            overflow: hidden;
+            transition: all 0.5s ease;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+        }
+
+        .card-stage:hover .card {
+            background-color: #0c0c14;
+            border-color: var(--neon-cyan);
+            box-shadow: none;
+        }
+
+        .header-ui {
+            position: absolute;
+            top: 25px;
+            left: 45px;
+            right: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 30;
+        }
+
+        .cyber-title {
+            font-size: 1.5rem;
+            font-weight: 900;
+            display: flex;
+            gap: 1px;
+        }
+
+        .cyber-title span {
+            display: inline-block;
+            background: linear-gradient(
+                90deg,
+                #fff,
+                var(--neon-cyan),
+                var(--neon-magenta),
+                #fff
+            );
+            background-size: 400px auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: text-shine 8s linear infinite;
+        }
+
+        @keyframes text-shine {
+            from {
+                background-position: 0% center;
+            }
+
+            to {
+                background-position: 400px center;
+            }
+        }
+
+        .card-stage:hover .cyber-title span {
+            animation:
+                char-reveal 0.5s ease both,
+                text-shine 4s linear infinite;
+        }
+
+        @keyframes char-reveal {
+            0% {
+                transform: scale(1.4) translateY(-8px);
+                opacity: 0;
+                filter: blur(8px) brightness(2);
+            }
+
+            100% {
+                transform: scale(1) translateY(0);
+                opacity: 1;
+                filter: blur(0) brightness(1);
+            }
+        }
+
+        .lvl-badge {
+            background: #000;
+            border: 1px solid rgba(0, 247, 255, 0.2);
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-weight: 900;
+            color: #fff;
+            font-size: 0.8rem;
+        }
+
+        .card-stage:hover .lvl-badge {
+            border-color: var(--neon-cyan);
+            color: var(--neon-cyan);
+            box-shadow: 0 0 10px rgba(0, 247, 255, 0.3);
+        }
+
+        .ability-pane {
+            position: absolute;
+            bottom: 90px;
+            left: 20px;
+            right: 20px;
+            background: rgba(15, 15, 20, 0.95);
+            border-left: 4px solid var(--neon-magenta);
+            padding: 15px;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .ability-desc {
+            font-size: 0.8rem;
+            color: #777;
+            line-height: 1.5;
+            margin: 0;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px;
+        }
+
+        .ability-desc span {
+            opacity: 0.5;
+            transition: all 0.3s ease;
+        }
+
+        .card-stage:hover .ability-desc span {
+            opacity: 1;
+            color: #fff;
+        }
+
+        .art-box {
+            position: absolute;
+            top: 65px;
+            left: 20px;
+            right: 20px;
+            height: 250px;
+            background: #000;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .card-stage:hover .art-box {
+            border-color: var(--neon-cyan);
+        }
+
+        .entity-svg {
+            width: 180px;
+            height: 180px;
+            filter: drop-shadow(0 0 10px var(--neon-cyan));
+            transition: all 0.6s ease;
+        }
+
+        .card-stage:hover .entity-svg {
+            transform: scale(1.05);
+            filter: drop-shadow(0 0 15px var(--neon-magenta));
+        }
+
+        .energy-badge {
+            position: absolute;
+            top: -20px;
+            left: -20px;
+            width: 70px;
+            height: 70px;
+            background: var(--neon-magenta);
+            border: 3px solid #fff;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #fff;
+            font-weight: 900;
+            font-size: 2rem;
+            z-index: 100;
+            box-shadow: 0 0 15px var(--neon-magenta);
+        }
+
+        .stats-footer {
+            position: absolute;
+            bottom: 25px;
+            left: 40px;
+            right: 40px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .stat-val {
+            display: block;
+            font-size: 1.6rem;
+            color: #fff;
+        }
+
+        .stat-label {
+            font-size: 0.55rem;
+            color: rgba(255, 255, 255, 0.3);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+        }
+
+        .rarity-seal {
+            position: absolute;
+            top: 200px;
+            right: -30px;
+            background: var(--gold);
+            color: #000;
+            padding: 5px 35px;
+            font-weight: 900;
+            font-size: 0.65rem;
+            transform: rotate(-90deg);
+            letter-spacing: 3px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="body">
+
+        <div class="card-stage">
+
+            <div class="card-border"></div>
+
+            <div class="energy-badge">3</div>
+
+            <article class="card">
+
+                <div class="rarity-seal">MYTHIC_CORE</div>
+
+                <header class="header-ui">
+                    <div class="cyber-title">
+                        <span>V</span>
+                        <span>O</span>
+                        <span>I</span>
+                        <span>D</span>
+                        <span>&nbsp;</span>
+                        <span>R</span>
+                        <span>E</span>
+                        <span>A</span>
+                        <span>P</span>
+                        <span>E</span>
+                        <span>R</span>
+                    </div>
+
+                    <div class="lvl-badge">
+                        LVL 99
+                    </div>
+                </header>
+
+                <section class="art-box">
+
+                    <svg
+                        class="entity-svg"
+                        viewBox="0 0 100 100"
+                        fill="none"
+                        stroke="var(--neon-cyan)"
+                        stroke-width="2"
+                    >
+                        <circle cx="50" cy="40" r="15"></circle>
+
+                        <path
+                            d="M50 55 L30 90 M50 55 L70 90 M20 40 L10 20 M80 40 L90 20"
+                            stroke="var(--neon-magenta)"
+                            stroke-width="3"
+                            opacity="0.8"
+                        ></path>
+
+                        <path
+                            d="M50 25 L50 10 M30 40 L10 40 M70 40 L90 40"
+                            stroke-width="1.5"
+                        ></path>
+
+                        <rect
+                            x="42"
+                            y="32"
+                            width="16"
+                            height="16"
+                            fill="#fff"
+                            rx="2"
+                        ></rect>
+                    </svg>
+
+                </section>
+
+                <div class="ability-pane">
+
+                    <div style="color: var(--gold); font-weight: 900; font-size: 0.75rem; margin-bottom: 5px; text-transform: uppercase; letter-spacing: 1px;">
+                        SYSTEM_DRIVE: EVENT HORIZON
+                    </div>
+
+                    <p class="ability-desc">
+                        <span>Activate</span>
+                        <span>Void_Logic.</span>
+                        <span>Gain</span>
+                        <span>+2</span>
+                        <span>ATK</span>
+                        <span>per</span>
+                        <span>turn.</span>
+                        <span>Trigger</span>
+                        <span>EXECUTE_VOID.</span>
+                    </p>
+
+                </div>
+
+                <footer class="stats-footer">
+
+                    <div class="stat-group">
+                        <span class="stat-val">32</span>
+                        <span class="stat-label">Power</span>
+                    </div>
+
+                    <div class="stat-group">
+                        <span class="stat-val">08</span>
+                        <span class="stat-label">Armor</span>
+                    </div>
+
+                    <div class="stat-group">
+                        <span class="stat-val">S-X</span>
+                        <span class="stat-label">Rank</span>
+                    </div>
+
+                </footer>
+
+            </article>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

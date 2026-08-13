@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Card 3</title>
+
+    <style>
+        /* From Uiverse.io by PriyanshuGupta28 */
+        * {
+            box-sizing: border-box;
+        }
+        
+        html, body {
+            margin: 0 !important;
+            padding: 0 !important;
+            width: 100vw !important;
+            height: 100vh !important;
+            overflow: hidden !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            background: #e5e5e5 !important; /* Sets light background instead of transparent */
+            font-family: sans-serif;
+            color: #111111;
+        }
+
+        .marquee {
+            overflow: hidden;
+            width: 100%;
+
+            -webkit-mask-image: linear-gradient(
+                to right,
+                transparent 0%,
+                black,
+                black,
+                transparent 100%
+            );
+
+            mask-image: linear-gradient(
+                to right,
+                transparent 0%,
+                black,
+                black,
+                transparent 100%
+            );
+        }
+
+        .marquee_header {
+            font-size: 32px;
+            font-weight: 800;
+            text-align: center;
+            margin-bottom: 20px;
+            color: #111111;
+        }
+
+        .marquee__inner {
+            display: flex;
+            width: max-content;
+            animation: marquee 15s linear infinite;
+        }
+
+        .marquee__group {
+            display: flex;
+        }
+
+        .marquee__group span {
+            margin: 0 1rem;
+            white-space: nowrap;
+            background: #111111; /* Dark pills on light background */
+            color: #ffffff;      /* White text */
+            padding: 8px 18px;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        @keyframes marquee {
+            0% {
+                transform: translateX(0);
+            }
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- From Uiverse.io by PriyanshuGupta28 -->
+
+    <div class="marquee">
+
+        <div class="marquee_header">
+            Infinite Marquee
+        </div>
+
+        <div class="marquee__inner">
+
+            <div class="marquee__group">
+                <span>🔥 Item 1</span>
+                <span>✨ Item 2</span>
+                <span>🚀 Item 3</span>
+                <span>🌟 Item 4</span>
+                <span>🎉 Item 5</span>
+            </div>
+
+            <div class="marquee__group">
+                <span>🔥 Item 1</span>
+                <span>✨ Item 2</span>
+                <span>🚀 Item 3</span>
+                <span>🌟 Item 4</span>
+                <span>🎉 Item 5</span>
+            </div>
+
+        </div>
+    </div>
+
+</body>
+</html>

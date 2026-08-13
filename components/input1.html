@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Input 1</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 10px;
+            background: #ffffff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            font-family: Arial, sans-serif;
+        }
+
+        .nebula-input {
+            position: relative;
+            width: 250px;
+            margin: 30px auto;
+        }
+
+        .nebula-input .input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #2a2a3a;
+            background: #00000f;
+            color: white;
+            font-size: 16px;
+            outline: none;
+            border-radius: 8px;
+            transition: all 0.4s ease-out;
+        }
+
+        .nebula-input .user-label {
+            position: absolute;
+            left: 15px;
+            top: 15px;
+            pointer-events: none;
+            color: #6a6a8a;
+            transition: all 0.4s ease-out;
+            background: #00000f;
+            padding: 0 5px;
+        }
+
+        .nebula-input .input:focus {
+            border-color: #b56aff;
+            box-shadow:
+                0 5px 8px rgba(181, 106, 255, 0.3),
+                0 10px 20px rgba(181, 106, 255, 0.2),
+                0 15px 40px rgba(181, 106, 255, 0.15),
+                0 20px 60px rgba(181, 106, 255, 0.1);
+        }
+
+        .nebula-input .input:focus ~ .user-label,
+        .nebula-input .input:valid ~ .user-label {
+            transform: translateY(-25px);
+            font-size: 12px;
+            color: #d18cff;
+            left: 10px;
+        }
+
+        .nebula-particle {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            pointer-events: none;
+            opacity: 0;
+            top: 50%;
+            left: 10px;
+            filter: blur(0.8px);
+            mix-blend-mode: screen;
+            transition: opacity 0.3s ease;
+        }
+
+        .nebula-input .input:focus ~ .nebula-particle {
+            animation: nebula-float 2s forwards ease-out;
+        }
+
+        @keyframes nebula-float {
+            0% {
+                transform: translate(0, -50%) scale(0.8);
+                opacity: 0;
+                background: #c774ff;
+            }
+
+            20% {
+                opacity: 0.8;
+            }
+
+            100% {
+                transform: translate(
+                    calc(var(--x) * 140px),
+                    calc(var(--y) * 35px)
+                ) scale(1.1);
+                opacity: 0;
+                background: #6df2ff;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="nebula-input">
+
+        <input
+            required
+            type="text"
+            name="text"
+            autocomplete="off"
+            class="input"
+        />
+
+        <label class="user-label">First Name</label>
+
+        <div
+            class="nebula-particle"
+            style="--x:0.2; --y:-0.4; --delay:0.1s">
+        </div>
+
+        <div
+            class="nebula-particle"
+            style="--x:0.5; --y:-0.2; --delay:0.3s">
+        </div>
+
+        <div
+            class="nebula-particle"
+            style="--x:0.3; --y:0.3; --delay:0.5s">
+        </div>
+
+        <div
+            class="nebula-particle"
+            style="--x:0.7; --y:0.1; --delay:0.2s">
+        </div>
+
+        <div
+            class="nebula-particle"
+            style="--x:0.1; --y:-0.7; --delay:0.4s">
+        </div>
+
+        <div
+            class="nebula-particle"
+            style="--x:0.6; --y:0.4; --delay:0.6s">
+        </div>
+
+    </div>
+
+</body>
+</html>
